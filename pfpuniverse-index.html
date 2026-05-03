@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PFPuniverse — Find Your Perfect PFP</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <!-- AUTH MODALS -->
+  <div id="authOverlay" class="auth-overlay hidden">
+    <!-- LOGIN -->
+    <div id="loginModal" class="auth-modal">
+      <button class="modal-close" onclick="closeAuth()">✕</button>
+      <div class="auth-logo">🌌</div>
+      <h2>Welcome back</h2>
+      <p class="auth-sub">Sign in to access PFPuniverse</p>
+      <form id="loginForm">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required/>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required/>
+        </div>
+        <div id="loginError" class="auth-error hidden"></div>
+        <button type="submit" class="auth-btn">Sign In</button>
+      </form>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="switchModal('signup')">Sign up</a></p>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signupModal" class="auth-modal hidden">
+      <button class="modal-close" onclick="closeAuth()">✕</button>
+      <div class="auth-logo">🌌</div>
+      <h2>Join PFPuniverse</h2>
+      <p class="auth-sub">Create your free account</p>
+      <form id="signupForm">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="signupUsername" placeholder="cooluser123" required/>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required/>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="Min. 6 characters" required/>
+        </div>
+        <div id="signupError" class="auth-error hidden"></div>
+        <button type="submit" class="auth-btn">Create Account</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="switchModal('login')">Sign in</a></p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="mainHeader">
+    <div class="header-inner">
+      <div class="logo" onclick="showPage('home')">
+        <span class="logo-icon">🌌</span>
+        <span class="logo-text">PFP<span class="logo-accent">universe</span></span>
+      </div>
+      <nav class="nav-cats">
+        <a onclick="filterCategory('all')">All</a>
+        <a onclick="filterCategory('discord')">Discord</a>
+        <a onclick="filterCategory('anime')">Anime</a>
+        <a onclick="filterCategory('memes')">Memes</a>
+        <a onclick="filterCategory('aesthetic')">Aesthetic</a>
+        <a onclick="filterCategory('bw')">B&W</a>
+        <a onclick="filterCategory('funny')">Funny</a>
+        <a onclick="filterCategory('gaming')">Gaming</a>
+      </nav>
+      <div class="header-right">
+        <div id="guestActions">
+          <button class="btn-outline" onclick="openAuth('login')">Sign In</button>
+          <button class="btn-primary" onclick="openAuth('signup')">Sign Up</button>
+        </div>
+        <div id="userActions" class="hidden">
+          <button class="btn-saved" onclick="showPage('saved')">❤️ Saved</button>
+          <div class="user-chip" id="userChip">
+            <span id="userChipName"></span>
+            <button class="logout-btn" onclick="logout()">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- HOME PAGE -->
+    <div id="homePage">
+      <!-- HERO -->
+      <section class="hero" id="heroSection">
+        <div class="hero-content">
+          <div class="hero-badge">✨ 500+ PFPs and growing</div>
+          <h1>Find Your Perfect<br/><span class="gradient-text">Profile Picture</span></h1>
+          <p>Thousands of high-quality PFPs across every vibe. Anime, memes, aesthetic, discord-ready and more.</p>
+          <div class="hero-btns">
+            <button class="btn-primary btn-lg" onclick="scrollToGallery()">Browse PFPs →</button>
+            <button class="btn-outline btn-lg" onclick="openAuth('signup')">Create Account</button>
+          </div>
+        </div>
+        <div class="hero-floating">
+          <div class="float-grid" id="heroGrid"></div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="categories-section" id="categoriesSection">
+        <h2>Browse by Category</h2>
+        <div class="cat-grid" id="catGrid"></div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="gallery-section" id="gallerySection">
+        <div class="gallery-header">
+          <h2 id="galleryTitle">All PFPs</h2>
+          <div class="gallery-controls">
+            <input type="text" id="searchInput" placeholder="🔍 Search PFPs..." oninput="searchPFPs()"/>
+            <select id="sortSelect" onchange="sortPFPs()">
+              <option value="popular">Most Popular</option>
+              <option value="newest">Newest</option>
+              <option value="az">A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="pfp-grid" id="pfpGrid"></div>
+        <div id="loadMore" class="load-more">
+          <button onclick="loadMorePFPs()">Load More</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- SAVED PAGE -->
+    <div id="savedPage" class="hidden">
+      <div class="page-header">
+        <h1>❤️ Your Saved PFPs</h1>
+        <p>PFPs you've saved to your collection</p>
+      </div>
+      <div class="pfp-grid" id="savedGrid"></div>
+      <div id="savedEmpty" class="empty-state hidden">
+        <span>💫</span>
+        <h3>No saved PFPs yet</h3>
+        <p>Browse PFPs and click the heart to save them here</p>
+        <button class="btn-primary" onclick="showPage('home')">Browse PFPs</button>
+      </div>
+    </div>
+
+    <!-- PFP LIGHTBOX -->
+    <div id="lightbox" class="lightbox hidden">
+      <div class="lightbox-overlay" onclick="closeLightbox()"></div>
+      <div class="lightbox-content">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightboxImg" src="" alt=""/>
+        <div class="lightbox-info">
+          <h3 id="lightboxName"></h3>
+          <div class="lightbox-tags" id="lightboxTags"></div>
+          <div class="lightbox-actions">
+            <a id="lightboxDownload" href="#" download class="btn-primary">⬇️ Download</a>
+            <button id="lightboxSave" class="btn-outline" onclick="toggleSaveFromLightbox()">🤍 Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">🌌 PFPuniverse</div>
+      <p>The ultimate profile picture collection. All images are for personal use.</p>
+      <div class="footer-links">
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Submit a PFP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
